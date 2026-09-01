@@ -12,7 +12,7 @@ const CategoryPills = ({ categories, selectedId, onSelect }: CategoryPillsProps)
         <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
-            className="bg-white border-b border-border min-h-[60px]"
+            className="bg-white border-b border-border"
             contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 10, gap: 8 }}
         >
             <Pressable
