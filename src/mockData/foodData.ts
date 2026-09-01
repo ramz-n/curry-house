@@ -106,5 +106,16 @@ export const MOCK_FOODS: Food[] = [
         is_available: true,
         allergens: ['Dairy'],
         created_at: '2026-09-01T10:30:00Z'
+    },
+    {
+        id: 'food-10',
+        category_id: 'cat-3',
+        name: 'Chocolate Lava Cake',
+        description: 'Rich chocolate cake with a molten center, served with vanilla ice cream.',
+        price: 150.00,
+        image_url: 'https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=464&auto=format&fit=crop',
+        is_available: true,
+        allergens: ['Dairy'],
+        created_at: '2026-09-01T10:30:00Z'
     }
 ];
