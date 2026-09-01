@@ -28,6 +28,21 @@ const FoodListItem = ({ food }: FoodListItemProps) => {
                     </View>
                 )}
             </View>
+
+            <View className="flex-1">
+                <Text className="font-semibold text-text" numberOfLines={1}>
+                    {food.name}
+                </Text>
+                {food.description ? (
+                    <Text className="text-muted text-xs mt-0.5" numberOfLines={2}>
+                        {food.description}
+                    </Text>
+                ) : null}
+
+                <View className="flex-row items-center justify-between mt-2">
+                    <Text className="font-semibold text-primary">Rs.{(food.price)}</Text>
+                </View>
+            </View>
         </View>
     )
 }
