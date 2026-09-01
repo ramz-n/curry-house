@@ -1,6 +1,7 @@
 import { Food } from '@/types';
 import { Image } from "expo-image";
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
+import QuantityStepper from './QuantityStepper';
 
 interface FoodListItemProps {
     food: Food;
@@ -8,7 +9,11 @@ interface FoodListItemProps {
 
 const FoodListItem = ({ food }: FoodListItemProps) => {
 
+    const quantity = 0; // Replace with actual quantity from cart state
     const unavailable = !food.is_available;
+
+    const incrementItem = () => quantity + 1; // Replace with actual increment function from cart state
+    const decrementItem = () => quantity - 1; // Replace with actual decrement function from cart state
 
     return (
         <View className={`flex-row bg-white rounded-2xl border border-border p-3 mb-3 
@@ -41,6 +46,29 @@ const FoodListItem = ({ food }: FoodListItemProps) => {
 
                 <View className="flex-row items-center justify-between mt-2">
                     <Text className="font-semibold text-primary">Rs.{(food.price)}</Text>
+
+                    {unavailable ? (
+                        <View className="bg-border px-3 py-1.5 rounded-full">
+                            <Text className="text-muted text-xs font-medium">Unavailable</Text>
+                        </View>
+                    ) : quantity > 0 ? (
+                        <QuantityStepper
+                            quantity={quantity}
+                            onIncrement={() => incrementItem()}
+                            onDecrement={() => decrementItem()}
+                            size="sm"
+                        />
+                    ) : (
+                        <Pressable
+                            onPress={() => undefined
+                                // Add to cart logic here
+
+                            }
+                            className="bg-primary px-3 py-1.5 rounded-full active:opacity-80"
+                        >
+                            <Text className="text-white text-xs font-semibold">Add to Cart</Text>
+                        </Pressable>
+                    )}
                 </View>
             </View>
         </View>
