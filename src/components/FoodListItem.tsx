@@ -1,19 +1,20 @@
+import { useCartStore } from "@/stores/cartStore";
 import { Food } from '@/types';
 import { Image } from "expo-image";
 import { Pressable, Text, View } from 'react-native';
 import QuantityStepper from './QuantityStepper';
-
 interface FoodListItemProps {
     food: Food;
 }
 
 const FoodListItem = ({ food }: FoodListItemProps) => {
 
-    const quantity = 0; // Replace with actual quantity from cart state
-    const unavailable = !food.is_available;
+    const quantity = useCartStore((s) => s.getQuantity(food.id));
+    const addItem = useCartStore((s) => s.addItem);
+    const incrementItem = useCartStore((s) => s.incrementItem);
+    const decrementItem = useCartStore((s) => s.decrementItem);
 
-    const incrementItem = () => quantity + 1; // Replace with actual increment function from cart state
-    const decrementItem = () => quantity - 1; // Replace with actual decrement function from cart state
+    const unavailable = !food.is_available;
 
     return (
         <View className={`flex-row bg-white rounded-2xl border border-border p-3 mb-3 
@@ -54,15 +55,19 @@ const FoodListItem = ({ food }: FoodListItemProps) => {
                     ) : quantity > 0 ? (
                         <QuantityStepper
                             quantity={quantity}
-                            onIncrement={() => incrementItem()}
-                            onDecrement={() => decrementItem()}
+                            onIncrement={() => incrementItem(food.id)}
+                            onDecrement={() => decrementItem(food.id)}
                             size="sm"
                         />
                     ) : (
                         <Pressable
-                            onPress={() => undefined
-                                // Add to cart logic here
-
+                            onPress={() =>
+                                addItem({
+                                    foodId: food.id,
+                                    name: food.name,
+                                    unitPrice: food.price,
+                                    imageUrl: food.image_url,
+                                })
                             }
                             className="bg-primary px-3 py-1.5 rounded-full active:opacity-80"
                         >
@@ -71,7 +76,7 @@ const FoodListItem = ({ food }: FoodListItemProps) => {
                     )}
                 </View>
             </View>
-        </View>
+        </View >
     )
 }
 

@@ -1,8 +1,11 @@
 import { colors } from "@/constants/theme";
+import { useCartStore } from "@/stores/cartStore";
 import { Tabs } from "expo-router";
 import { Home, ShoppingCart, User, UtensilsCrossed } from "lucide-react-native";
 
 export default function TabsLayout() {
+    const itemCount = useCartStore((s) => s.totalItemCount());
+
     return (
         <Tabs screenOptions={{
             headerShown: false,
@@ -23,7 +26,7 @@ export default function TabsLayout() {
             <Tabs.Screen name="cart" options={{
                 title: "Cart",
                 tabBarIcon: ({ color, size }) => <ShoppingCart color={color} size={size} />,
-                tabBarBadge: 0,
+                tabBarBadge: itemCount,
             }} />
 
             <Tabs.Screen name="profile" options={{

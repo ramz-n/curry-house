@@ -17,3 +17,10 @@ export interface Category {
     sort_order: number;
     created_at: string;
 }
+export interface CartItem {
+    foodId: string;
+    name: string;
+    unitPrice: number;
+    quantity: number;
+    imageUrl: string | null;
+}
