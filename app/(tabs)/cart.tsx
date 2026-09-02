@@ -1,12 +1,25 @@
 import CartItemCard from "@/components/CartItemCard";
 import { useCartStore } from "@/stores/cartStore";
-import { ScrollView, Text, View } from "react-native";
+import { router } from "expo-router";
+import { ReceiptText } from "lucide-react-native";
+import { Alert, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function CartScreen() {
     const items = useCartStore((s) => s.items);
     const subtotal = useCartStore((s) => s.subtotal());
     const clearCart = useCartStore((s) => s.clearCart);
+
+    const onSubmit = () => {
+        if (items.length === 0) {
+            Alert.alert("Your cart is empty", "Add something from the menu first.");
+            return;
+        }
+
+        // Handle order submission logic here
+        clearCart();
+        router.replace({ pathname: "/order-confirm/[id]" });
+    }
 
     return (
         <SafeAreaView className="flex-1 bg-background">
@@ -37,6 +50,13 @@ export default function CartScreen() {
                         <Text className="text-primary font-bold text-base">Rs.{(subtotal)}</Text>
                     </View>
                 </View>
+
+                <Pressable onPress={onSubmit} className="flex items-center justify-center bg-primary rounded-2xl py-3">
+                    <Text className="flex gap-2 text-white font-semibold text-base">
+                        <ReceiptText />
+                        Place Order
+                    </Text>
+                </Pressable>
 
             </ScrollView>
         </SafeAreaView>
