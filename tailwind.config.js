@@ -6,7 +6,7 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          DEFAULT: "#C1440E", // warm terracotta - restaurant brand color
+          DEFAULT: "#C1440E", // default color
           50: "#FCEDE6",
           100: "#F8D6C4",
           200: "#F0AD89",
