@@ -18,7 +18,7 @@ export default function CartScreen() {
 
         // Handle order submission logic here
         clearCart();
-        router.replace({ pathname: "/order-confirm/[id]" });
+        router.replace({ pathname: "/order-confirm/[id]", params: { id: "1" } });
     }
 
     return (
