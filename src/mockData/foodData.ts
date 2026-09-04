@@ -5,6 +5,8 @@ export const MOCK_CATEGORIES: Category[] = [
     { id: 'cat-2', name: 'Mains', image_url: 'https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=858&auto=format', sort_order: 2, created_at: '2026-01-01T00:00:00Z' },
     { id: 'cat-3', name: 'Desserts', image_url: 'https://images.unsplash.com/photo-1593424718424-cf4d83f3def1?q=80&w=387&auto=format', sort_order: 3, created_at: '2026-01-01T00:00:00Z' },
     { id: 'cat-4', name: 'Drinks', image_url: 'https://images.unsplash.com/photo-1563227812-0ea4c22e6cc8?q=80&w=870&auto=format', sort_order: 4, created_at: '2026-01-01T00:00:00Z' },
+    { id: 'cat-5', name: 'Salad', image_url: 'https://images.unsplash.com/photo-1607532941433-304659e8198a?q=80&w=778&auto=format', sort_order: 2, created_at: '2026-01-01T00:00:00Z' },
+    { id: 'cat-6', name: 'Soup', image_url: 'https://images.unsplash.com/photo-1605311525808-ea0daef137b7?q=80&w=807&auto=format', sort_order: 1, created_at: '2026-01-01T00:00:00Z' },
 ];
 
 export const MOCK_FOODS: Food[] = [
@@ -117,5 +119,27 @@ export const MOCK_FOODS: Food[] = [
         is_available: true,
         allergens: ['Dairy'],
         created_at: '2026-09-01T10:30:00Z'
-    }
+    },
+    {
+        id: 'food-11',
+        category_id: 'cat-5',
+        name: 'Mix Salad',
+        description: 'Mixed fruits and vegetables salad',
+        price: 200.00,
+        image_url: 'https://images.unsplash.com/photo-1607532941433-304659e8198a?q=80&w=778&auto=format&fit=crop',
+        is_available: true,
+        allergens: ['Dairy'],
+        created_at: '2026-09-01T10:30:00Z'
+    },
+    {
+        id: 'food-12',
+        category_id: 'cat-6',
+        name: 'Noodles Soup',
+        description: 'Noodles soup with chicken brooth, very delicious',
+        price: 160.00,
+        image_url: 'https://images.unsplash.com/photo-1605311525808-ea0daef137b7?q=80&w=807&auto=format&fit=crop',
+        is_available: true,
+        allergens: ['Gluten'],
+        created_at: '2026-09-01T10:20:00Z'
+    },
 ];
