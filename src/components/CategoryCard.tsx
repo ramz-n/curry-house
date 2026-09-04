@@ -11,7 +11,7 @@ const CategoryCard = ({ category, onPress }: CategoryCardProps) => {
     return (
         <Pressable
             onPress={onPress}
-            className="w-40 mr-3 rounded-2xl bg-white border border-border overflow-hidden active:opacity-80"
+            className="w-40 mr-2 rounded-2xl bg-white border border-border overflow-hidden active:opacity-80"
         >
             <View className="w-full h-28 bg-primary-50">
                 {category.image_url ? (
