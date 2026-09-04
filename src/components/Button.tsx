@@ -1,4 +1,4 @@
-import { ActivityIndicator, Pressable, PressableProps, Text } from 'react-native';
+import { ActivityIndicator, Pressable, PressableProps, Text, View } from 'react-native';
 
 interface ButtonProps extends PressableProps {
     title: string;
@@ -19,12 +19,14 @@ const Button = ({ title, btnType, loading, icon, ...props }: ButtonProps) => {
                 loading ? (
                     <ActivityIndicator color="#C1440E" />
                 ) : (
-                    <Text className={`font-semibold text-base flex items-center justify-center gap-2 
-                        ${btnType === 'primary' ? 'text-white' : 'text-primary'}
+                    <View className={`font-semibold text-base flex flex-row items-center justify-center gap-2 
+                        
                     `}>
                         {icon}
-                        {title}
-                    </Text>
+                        <Text className={`${btnType === 'primary' ? 'text-white' : 'text-primary'}`}>
+                            {title}
+                        </Text>
+                    </View>
                 )}
         </Pressable >
     )
