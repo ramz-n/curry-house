@@ -1,6 +1,7 @@
+import Button from "@/components/Button";
 import { router, useLocalSearchParams } from "expo-router";
 import { ArrowLeft } from "lucide-react-native";
-import { Pressable, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function OrderConfirmScreen() {
@@ -16,12 +17,12 @@ export default function OrderConfirmScreen() {
                 </Text>
 
                 <View className="mt-8">
-                    <Pressable onPress={() => router.replace("/")} className="bg-primary rounded-2xl py-3">
-                        <Text className="flex items-center justify-center text-white font-semibold text-center">
-                            <ArrowLeft size={16} className="text-white mr-2" />
-                            Back to Home
-                        </Text>
-                    </Pressable>
+                    <Button
+                        title="Log In"
+                        btnType="primary"
+                        icon={<ArrowLeft size={16} color="#fff" />}
+                        onPress={() => router.replace("/")}
+                    />
                 </View>
             </View>
         </SafeAreaView>

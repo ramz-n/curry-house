@@ -1,8 +1,9 @@
+import Button from "@/components/Button";
 import CartItemCard from "@/components/CartItemCard";
 import { useCartStore } from "@/stores/cartStore";
 import { router } from "expo-router";
 import { ReceiptText } from "lucide-react-native";
-import { Alert, Pressable, ScrollView, Text, View } from "react-native";
+import { Alert, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function CartScreen() {
@@ -56,12 +57,12 @@ export default function CartScreen() {
                             </View>
                         </View>
 
-                        <Pressable onPress={onSubmit} className="flex items-center justify-center bg-primary rounded-2xl py-3">
-                            <Text className="flex gap-2 text-white font-semibold text-base">
-                                <ReceiptText />
-                                Place Order
-                            </Text>
-                        </Pressable>
+                        <Button
+                            title="Log In"
+                            btnType="primary"
+                            icon={<ReceiptText size={16} color="#fff" />}
+                            onPress={onSubmit}
+                        />
                     </View>
                 }
 

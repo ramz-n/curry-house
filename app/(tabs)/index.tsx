@@ -14,35 +14,34 @@ export default function HomeScreen() {
 
     return (
         <SafeAreaView className="flex-1 bg-background">
-            <ScrollView>
-                <View className="h-[35%] relative">
-                    <Image
-                        source={{ uri: "https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?q=80&w=774&auto=format&fit=crop" }}
-                        style={{ width: "100%", height: "100%" }}
-                        contentFit="cover"
-                        transition={150}
-                    />
-                    <View className="absolute inset-0 flex justify-center items-center bg-black/30">
-                        <Text className="text-4xl font-bold text-surface">Welcome to</Text>
-                        <Text className="text-5xl font-bold text-surface">Curry House</Text>
+            <View className="h-[35%] relative">
+                <Image
+                    source={{ uri: "https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?q=80&w=774&auto=format&fit=crop" }}
+                    style={{ width: "100%", height: "100%" }}
+                    contentFit="cover"
+                    transition={150}
+                />
+                <View className="absolute inset-0 flex justify-center items-center bg-black/30">
+                    <Text className="text-4xl font-bold text-surface">Welcome to</Text>
+                    <Text className="text-5xl font-bold text-surface">Curry House</Text>
+                </View>
+            </View>
+
+            <View className="px-4 pt-4 py-5">
+                <Text className="text-3xl font-bold text-center">Curry House</Text>
+                <Text className="text-xl text-center text-primary-300">Opens: 10:00 - 22:00</Text>
+
+                <View className="flex flex-row items-center justify-center gap-3 bg-muted/20 py-2 rounded-full my-3">
+                    <View className="bg-primary rounded-full p-2">
+                        <Truck color={"#fff"} />
+                    </View>
+                    <View>
+                        <Text className="font-bold text-xl">Delivery Time: 15-20 min</Text>
+                        <Text>Delivery Charge: Rs. 50, Min. Order: 200</Text>
                     </View>
                 </View>
-
-                <View className="px-4 pt-4 py-5">
-                    <Text className="text-3xl font-bold text-center">Curry House</Text>
-                    <Text className="text-xl text-center text-primary-300">Opens: 10:00 - 22:00</Text>
-
-                    <View className="flex flex-row items-center justify-center gap-3 bg-muted/20 py-2 rounded-full my-3">
-                        <View className="bg-primary rounded-full p-2">
-                            <Truck color={"#fff"} />
-                        </View>
-                        <View>
-                            <Text className="font-bold text-xl">Delivery Time: 15-20 min</Text>
-                            <Text>Delivery Charge: Rs. 50, Min. Order: 200</Text>
-                        </View>
-                    </View>
-                </View>
-
+            </View>
+            <ScrollView >
                 <View className="flex-row flex-wrap pl-3">
                     {MOCK_CATEGORIES.map((category) => (
                         <View key={category.id} className="mb-3">
