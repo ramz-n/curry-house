@@ -1,6 +1,7 @@
 import Button from "@/components/Button";
 import CartItemCard from "@/components/CartItemCard";
 import { useCartStore } from "@/stores/cartStore";
+import { formatEUR } from "@/utils/format";
 import { router } from "expo-router";
 import { ReceiptText } from "lucide-react-native";
 import { Alert, ScrollView, Text, View } from "react-native";
@@ -46,19 +47,19 @@ export default function CartScreen() {
                                         {item.quantity} × {item.name}
                                     </Text>
                                     <Text className="text-text text-sm font-medium">
-                                        Rs.{(item.unitPrice * item.quantity)}
+                                        {formatEUR(item.unitPrice * item.quantity)}
                                     </Text>
                                 </View>
                             ))}
                             <View className="h-px bg-border my-2" />
                             <View className="flex-row justify-between">
                                 <Text className="text-text font-semibold">Total</Text>
-                                <Text className="text-primary font-bold text-base">Rs.{(subtotal)}</Text>
+                                <Text className="text-primary font-bold text-base">{formatEUR(subtotal)}</Text>
                             </View>
                         </View>
 
                         <Button
-                            title="Log In"
+                            title="Place Order"
                             btnType="primary"
                             icon={<ReceiptText size={16} color="#fff" />}
                             onPress={onSubmit}
