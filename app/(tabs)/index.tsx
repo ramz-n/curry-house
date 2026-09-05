@@ -14,7 +14,10 @@ export default function HomeScreen() {
 
     return (
         <SafeAreaView className="flex-1 bg-background">
-            <View className="h-[35%] relative">
+            <View className="h-[25%] relative">
+                <View className="absolute z-10 right-3 top-3 bg-surface/30 p-2">
+                    <Text className="text-surface/60">Demo App by QRCoders</Text>
+                </View>
                 <Image
                     source={{ uri: "https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?q=80&w=774&auto=format&fit=crop" }}
                     style={{ width: "100%", height: "100%" }}
@@ -41,7 +44,9 @@ export default function HomeScreen() {
                     </View>
                 </View>
             </View>
-            <ScrollView >
+            <ScrollView
+                contentContainerStyle={{ padding: 16, paddingTop: 8 }}
+            >
                 <View className="flex-row flex-wrap pl-3">
                     {MOCK_CATEGORIES.map((category) => (
                         <View key={category.id} className="mb-3">
