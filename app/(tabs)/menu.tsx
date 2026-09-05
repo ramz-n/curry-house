@@ -48,7 +48,7 @@ export default function MenuScreen() {
         <SafeAreaView className="flex-1 bg-background">
             <View className="px-4 pt-4 pb-2">
                 <Text className="text-2xl font-bold text-text">Menu</Text>
-                <Text className="text-muted mt-1">Browse our menu by menu</Text>
+                <Text className="text-muted mt-1">Browse our menu by categories</Text>
             </View>
 
             <View>

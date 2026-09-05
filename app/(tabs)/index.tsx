@@ -25,14 +25,14 @@ export default function HomeScreen() {
                     transition={150}
                 />
                 <View className="absolute inset-0 flex justify-center items-center bg-black/30">
-                    <Text className="text-4xl font-bold text-surface">Welcome to</Text>
+                    <Text className="text-3xl font-bold text-surface">Welcome to</Text>
                     <Text className="text-5xl font-bold text-surface">Curry House</Text>
                 </View>
             </View>
 
             <View className="px-4 pt-4 py-5">
-                <Text className="text-3xl font-bold text-center">Curry House</Text>
-                <Text className="text-xl text-center text-primary-300">Opens: 10:00 - 22:00</Text>
+                <Text className="text-2xl font-bold text-center">Curry House</Text>
+                <Text className="text-sm text-center text-primary-300">Opens: 10:00 - 22:00</Text>
 
                 <View className="flex flex-row items-center justify-center gap-3 bg-muted/20 py-2 rounded-full my-3">
                     <View className="bg-primary rounded-full p-2">

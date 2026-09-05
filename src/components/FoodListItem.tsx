@@ -1,5 +1,6 @@
 import { useCartStore } from "@/stores/cartStore";
 import { Food } from '@/types';
+import { formatEUR } from "@/utils/format";
 import { Image } from "expo-image";
 import { Pressable, Text, View } from 'react-native';
 import QuantityStepper from './QuantityStepper';
@@ -46,7 +47,7 @@ const FoodListItem = ({ food }: FoodListItemProps) => {
                 ) : null}
 
                 <View className="flex-row items-center justify-between mt-2">
-                    <Text className="font-semibold text-primary">Rs.{(food.price)}</Text>
+                    <Text className="font-semibold text-primary">{formatEUR(food.price)}</Text>
 
                     {unavailable ? (
                         <View className="bg-border px-3 py-1.5 rounded-full">

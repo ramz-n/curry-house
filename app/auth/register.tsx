@@ -1,6 +1,7 @@
 import Button from "@/components/Button";
 import FormInput from "@/components/FormInput";
 import { router } from "expo-router";
+import { ArrowLeft } from "lucide-react-native";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { ScrollView, Text, View } from "react-native";
@@ -63,6 +64,9 @@ export default function RegisterScreen() {
                 <Controller
                     control={control}
                     name="email"
+                    rules={{
+                        required: 'Email is required'
+                    }}
                     render={({ field }) => (
                         <FormInput
                             label="Email"
@@ -77,6 +81,9 @@ export default function RegisterScreen() {
                 <Controller
                     control={control}
                     name="phone"
+                    rules={{
+                        required: 'Phone is required'
+                    }}
                     render={({ field }) => (
                         <FormInput
                             label="Phone"
@@ -90,6 +97,10 @@ export default function RegisterScreen() {
                 <Controller
                     control={control}
                     name="password"
+                    rules={{
+                        required: 'Password is required',
+                        min: 8
+                    }}
                     render={({ field }) => (
                         <FormInput
                             label="Password"
@@ -103,6 +114,10 @@ export default function RegisterScreen() {
                 <Controller
                     control={control}
                     name="confirmPassword"
+                    rules={{
+                        required: 'Password is required',
+                        min: 8
+                    }}
                     render={({ field }) => (
                         <FormInput
                             label="Confirm Password"
@@ -125,6 +140,15 @@ export default function RegisterScreen() {
                     <Text className="text-primary font-medium" onPress={() => router.push("/auth/login")}>
                         Log In
                     </Text>
+                </View>
+
+                <View className="mt-10">
+                    <Button
+                        title="Go Back to Home"
+                        btnType="primary"
+                        icon={<ArrowLeft size={16} color="#fff" />}
+                        onPress={() => router.replace("/")}
+                    />
                 </View>
             </ScrollView>
         </SafeAreaView>

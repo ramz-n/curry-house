@@ -18,7 +18,7 @@ export default function OrderConfirmScreen() {
 
                 <View className="mt-8">
                     <Button
-                        title="Log In"
+                        title="Go Back to Home"
                         btnType="primary"
                         icon={<ArrowLeft size={16} color="#fff" />}
                         onPress={() => router.replace("/")}
